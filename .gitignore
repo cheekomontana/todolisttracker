@@ -1,0 +1,4 @@
+node_modules/
+todos.json
+income.json
+.DS_Store

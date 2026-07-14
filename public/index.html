@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Tasks & Income</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="dashboard-container">
+        <!-- LEFT COLUMN: TASKS -->
+        <div class="glass-panel">
+            <header>
+                <h1>Daily Focus</h1>
+                <p class="subtitle">Crush your tasks today.</p>
+            </header>
+
+            <main>
+                <!-- Add Task Form -->
+                <form id="add-task-form" class="task-form">
+                    <input type="text" id="task-input" placeholder="What needs to be done?" required>
+                    <button type="submit" class="btn-submit">+</button>
+                </form>
+
+                <div id="todo-list" class="todo-list">
+                    <!-- Todos will be injected here -->
+                </div>
+                <div id="empty-state" class="empty-state hidden">
+                    <p>All clear! Add a task above.</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- RIGHT COLUMN: INCOME -->
+        <div class="glass-panel">
+            <header>
+                <h1>July Income</h1>
+                <p class="subtitle">Path to $5,000 USD <span class="exchange-rate">(1 USD = 1.42 CAD)</span></p>
+            </header>
+
+            <main class="income-main">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-labels">
+                        <div>
+                            <span id="current-income-label">$0 USD</span>
+                            <span id="current-income-cad-label" class="cad-label">(~$0 CAD)</span>
+                        </div>
+                        <span>$5,000 USD Goal</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Add Income Form -->
+                <form id="add-income-form" class="income-form">
+                    <div class="form-row">
+                        <input type="date" id="income-date" required>
+                        <input type="number" id="income-amount" placeholder="Amount" min="0" step="0.01" required>
+                        <select id="income-currency" required style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-primary); padding: 10px; outline: none;">
+                            <option value="USD">USD</option>
+                            <option value="CAD">CAD</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="income-source" placeholder="Source (e.g. 3 videos)" required>
+                        <button type="submit" class="btn-submit">Add</button>
+                    </div>
+                </form>
+
+                <!-- Income History -->
+                <div class="income-history-title">History</div>
+                <div id="income-list" class="income-list">
+                    <!-- Income entries will be injected here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
